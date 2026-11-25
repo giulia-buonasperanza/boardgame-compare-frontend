@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { fetchGameById } from "../services/gamesService";
 
 function useGameId(id) {
   const [game, setGame] = useState(null);
@@ -19,21 +20,8 @@ function useGameId(id) {
       setError(null);
 
       try {
-        const response = await fetch(
-          `http://localhost:3001/games/${id}`
-        );
-
-        if (response.status === 404) {
-          setGame(null);
-          return;
-        }
-
-        if (!response.ok) {
-          throw new Error("Errore nel recupero del gioco");
-        }
-
-        const data = await response.json();
-        setGame(data.game);
+        const data = await fetchGameById(id);
+        setGame(data);
       } catch (error) {
         setError(error.message);
         setGame(null);
@@ -47,5 +35,4 @@ function useGameId(id) {
 
   return { game, loading, error };
 }
-
 export default useGameId;

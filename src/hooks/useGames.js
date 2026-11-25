@@ -1,5 +1,9 @@
 
 import { useEffect, useState } from "react";
+import {
+  fetchGames,
+  fetchGameById,
+} from "../services/gamesService";
 
 const API_URL = "http://localhost:3001/games";
 
@@ -9,16 +13,25 @@ function useGames() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    async function fetchGames() {
+    async function loadGames() {
       try {
-        const response = await fetch(API_URL);
+        // 1. Recuperiamo la lista sintetica
+        const gamesList = await fetchGames();
 
-        if (!response.ok) {
-          throw new Error("Errore nel recupero dei giochi");
-        }
+        // 2. Recuperiamo contemporaneamente i dettagli di ogni gioco
+        const gameDetails = await Promise.all(
+          gamesList.map((game) => fetchGameById(game.id))
+        );
 
-        const data = await response.json();
-        setGames(data);
+        // 3. Aggiungiamo l'immagine a ogni gioco della lista
+        const catalog = gamesList.map((game, index) => ({
+          ...game,
+          image: gameDetails[index]?.image ?? "",
+        }));
+
+        console.log("Catalogo completo:", catalog);
+        setGames(catalog);
+
       } catch (error) {
         setError(error.message);
       } finally {
@@ -26,7 +39,7 @@ function useGames() {
       }
     }
 
-    fetchGames();
+    loadGames();
   }, []);
 
   return { games, loading, error };
