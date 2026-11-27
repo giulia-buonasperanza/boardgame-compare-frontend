@@ -1,3 +1,8 @@
+## Demo online
+
+Prova BoardGame Compare:
+[Visita la demo](https://boardgame-compare-frontend.vercel.app/)
+
 # BoardGame Compare
 
 Una Single Page Application sviluppata con React e JavaScript per esplorare e confrontare giochi da tavolo, consultare le loro caratteristiche e salvare i propri preferiti.
