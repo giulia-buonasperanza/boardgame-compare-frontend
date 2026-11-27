@@ -2,7 +2,6 @@
 import styles from "./GameCard.module.css";
 import { Link } from "react-router-dom";
 import { useFavorites } from "../../contexts/FavoritesContext";
-import gameImages from "../../data/gameImages.js";
 
 function GameCard({ game }) {
   const { toggleFavorite, isFavorite } = useFavorites();
@@ -20,7 +19,7 @@ function GameCard({ game }) {
       </p>
       <div className={styles.coverContainer}>
         <img
-          src={gameImages[game.id]}
+          src={game.image}
           alt={`Copertina di ${game.title}`}
           className={styles.cover}
         />

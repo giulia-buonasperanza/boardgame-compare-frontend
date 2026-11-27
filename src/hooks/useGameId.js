@@ -1,6 +1,9 @@
 
+ // MODALITÀ DEMO - VERSIONE PUBBLICA
+// Recupera un singolo gioco dall'array locale.
+
 import { useEffect, useState } from "react";
-import { fetchGameById } from "../services/gamesService";
+import gamesData from "../data/games";
 
 function useGameId(id) {
   const [game, setGame] = useState(null);
@@ -8,31 +11,21 @@ function useGameId(id) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!id) {
+    try {
+      const selectedGame = gamesData.find(
+        (game) => game.id === Number(id)
+      );
+
+      setGame(selectedGame ?? null);
+    } catch (error) {
+      setError(error.message);
       setGame(null);
+    } finally {
       setLoading(false);
-      setError(null);
-      return;
     }
-
-    async function fetchGame() {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const data = await fetchGameById(id);
-        setGame(data);
-      } catch (error) {
-        setError(error.message);
-        setGame(null);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchGame();
   }, [id]);
 
   return { game, loading, error };
 }
+
 export default useGameId;

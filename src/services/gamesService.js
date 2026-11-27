@@ -1,3 +1,9 @@
+// MODALITÀ API - VERSIONE SVILUPPO
+// Recupera i giochi dal backend Boolean.
+// La lista viene arricchita con i dettagli dei singoli giochi
+// tramite Promise.all, per recuperare anche le immagini.
+
+
 const API_URL = "http://localhost:3001/games";
 
 // Recupera la lista sintetica dei giochi

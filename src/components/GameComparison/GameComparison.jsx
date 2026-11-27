@@ -1,6 +1,5 @@
 
 import styles from "./GameComparison.module.css";
-import gameImages from "../../data/gameImages";
 import { Link } from "react-router-dom";
 
 function GameComparison({ firstGame, secondGame }) {
@@ -61,7 +60,7 @@ function GameComparison({ firstGame, secondGame }) {
                         >
                             <img
                                 className={styles.cover}
-                                src={gameImages[game.id]}
+                                src={game.image}
                                 alt={`Copertina di ${game.title}`}
                             />
 

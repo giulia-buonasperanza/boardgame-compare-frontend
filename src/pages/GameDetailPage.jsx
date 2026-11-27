@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import useGameId from "../hooks/useGameId";
 import { useFavorites } from "../contexts/FavoritesContext";
-import gameImages from "../data/gameImages";
 import styles from "./GameDetailPage.module.css";
 
 
@@ -67,7 +66,7 @@ function GameDetailPage() {
         <div className={styles.imageContainer}>
           <img
             className={styles.cover}
-            src={gameImages[game.id]}
+            src={game.image}
             alt={`Copertina di ${game.title}`}
 
           />
